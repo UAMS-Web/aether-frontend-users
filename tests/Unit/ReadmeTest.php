@@ -83,6 +83,9 @@ it('points every README anchor at a heading that exists', function (): void {
     );
     $anchors = array_map(fn (string $anchor): string => str_replace(' ', '-', $anchor), $anchors);
 
+    // Expect the README to have headings, so a README with no in-page links still asserts something
+    expect($anchors)->not->toBeEmpty();
+
     // Check each in-page link
     preg_match_all('/\]\(#([a-z0-9-]+)\)/', readmeText(), $links);
 
