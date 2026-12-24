@@ -65,3 +65,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Linux only, which leaves both guards untested where they matter. Windows and macOS legs: no failure that only macOS shows is on record.
 
 **Companion.** `UAMS-Web/statamic-addon-template#201`.
+
+## 2026-12-23: Started as `uams-web/aether-frontend-users` from the template at `1c96701` (#1)
+
+**Decision.** This repository was generated from `UAMS-Web/statamic-addon-template` at `1c96701`. The package is `uams-web/aether-frontend-users`, its namespace `UAMSWeb\Aether\FrontendUsers`, its handle and configuration file `aether-frontend-users`, and its display name `Aether Frontend Users`. The entries above this one are the template's and stay as its record.
+
+**Why.** Every package of the Aether ecosystem sits under `UAMSWeb\Aether\`, and the add-on stands alone, so it takes the `<Product>` level with no family. The handle follows the package name without its vendor, as the template's configuration file and publish tag expect.
+
+**Rejected.** A family level such as `UAMSWeb\Aether\Users\FrontendUsers`: no other package shares one with this add-on.
+
+**Companion.** `UAMS-Web/aether-frontend-users#1`.
