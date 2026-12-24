@@ -17,6 +17,22 @@ The `urls` group holds the public address of each account page. The add-on reads
 
 A site-relative path starts with a single `/` and holds no whitespace or `\`. A key that is left out or set to `null` takes its default. Any other value (empty, absolute such as `https://...`, protocol-relative such as `//...`, or without a leading `/`) is refused with an `InvalidAccountUrl` error that names the setting, so a setting cannot send a visitor to another site.
 
+## Views
+
+| Key | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `views.reset_password` | a view name | `account.reset_password` | The site view the emailed password-reset link renders. |
+
+The add-on answers the emailed reset link, `/!/auth/password/reset/{token}` (route name `statamic.password.reset`), in place of Statamic's Control Panel screen, keeping Statamic's rate limit of 15 requests a minute. It renders the view named by `views.reset_password`, passing `token` and `login_url` (the `urls.login` address). When no view by that name exists, it renders the add-on's own minimal page instead.
+
+A site view includes the form with:
+
+```antlers
+{{ partial:aether-frontend-users::reset_password_form }}
+```
+
+The form posts to Statamic's reset handler. A wrong or expired token, or a password that fails Statamic's rules, returns to the page with the error shown; a successful reset returns to the page with a link to `login_url`.
+
 ## Example
 
 ```php
@@ -27,6 +43,9 @@ return [
         'register' => '/members/join',
         'profile' => '/members/me',
         'forgot_password' => '/members/forgot-password',
+    ],
+    'views' => [
+        'reset_password' => 'members.reset_password',
     ],
 ];
 ```

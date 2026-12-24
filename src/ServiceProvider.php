@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\FrontendUsers;
 
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Route;
+use Statamic\Http\Middleware\AuthGuard;
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\FrontendUsers\Http\Controllers\ShowResetPasswordForm;
 
 /**
  * Service provider for the add-on.
  *
  * The host application discovers it through `extra.laravel.providers` in
- * `composer.json`. Register the add-on's tags, fieldtypes, listeners, routes and
- * the like here, using the properties `AddonServiceProvider` documents, or in
- * `bootAddon()` for anything that needs Statamic booted first.
+ * `composer.json`. It replaces the handler of the emailed password-reset link
+ * with the add-on's public page, and Statamic loads the add-on's views from
+ * `resources/views` under the `aether-frontend-users` namespace.
  */
 class ServiceProvider extends AddonServiceProvider
 {
@@ -42,6 +46,29 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
-        // Register the add-on's behavior here
+        // Replace Statamic's reset-link handler once every provider has registered its routes
+        $this->app->booted(function (): void {
+            $this->registerResetPasswordRoute();
+        });
+    }
+
+    /**
+     * Serve the emailed password-reset link from the add-on.
+     *
+     * Statamic registers `GET {action}/auth/password/reset/{token}` as
+     * `statamic.password.reset` and answers it with its Control Panel reset screen.
+     * Laravel keeps the last route registered for a method and address, and
+     * Statamic registers its routes while booting, so this runs from a `booted()`
+     * callback to be registered after it. The route keeps Statamic's name and its
+     * middleware: the `web` group, Statamic's front-end guard, and
+     * `throttle:statamic.password-reset-form`, so replacing the handler does not
+     * drop the rate limit from a public sign-in page.
+     */
+    public function registerResetPasswordRoute(): void
+    {
+        // Register the handler at Statamic's address, under Statamic's name and middleware
+        Route::get(Config::string('statamic.routes.action').'/auth/password/reset/{token}', ShowResetPasswordForm::class)
+            ->middleware(['web', AuthGuard::class, 'throttle:statamic.password-reset-form'])
+            ->name('statamic.password.reset');
     }
 }
