@@ -73,7 +73,9 @@ final readonly class MemberRoleGuard
         foreach ($roles as $role) {
             $granted = $this->forbiddenGrants($role);
             if ($granted !== []) {
-                $unsafe[$this->handle($role->handle())] = $granted;
+                /** @var string $handle */
+                $handle = $role->handle();
+                $unsafe[$handle] = $granted;
             }
         }
 
@@ -94,7 +96,9 @@ final readonly class MemberRoleGuard
             $roles = $group->roles();
             $unsafeRoles = array_keys($this->unsafeRoles($roles));
             if ($unsafeRoles !== []) {
-                $unsafe[$this->handle($group->handle())] = array_map(strval(...), $unsafeRoles);
+                /** @var string $handle */
+                $handle = $group->handle();
+                $unsafe[$handle] = array_map(strval(...), $unsafeRoles);
             }
         }
 
@@ -115,17 +119,6 @@ final readonly class MemberRoleGuard
             'roles' => $this->unsafeRoles($this->resolve($this->config->get('statamic.users.new_user_roles'), Roles::find(...))),
             'groups' => $this->unsafeGroups($this->resolve($this->config->get('statamic.users.new_user_groups'), UserGroups::find(...))),
         ];
-    }
-
-    /**
-     * A role or group handle as a string.
-     *
-     * @param  mixed  $handle  The handle Statamic returned, which it types loosely.
-     * @return string The handle.
-     */
-    private function handle(mixed $handle): string
-    {
-        return is_string($handle) ? $handle : '';
     }
 
     /**

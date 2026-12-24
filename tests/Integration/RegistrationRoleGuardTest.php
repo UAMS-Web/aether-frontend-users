@@ -20,6 +20,7 @@ use Statamic\Facades\Stache;
 use Statamic\Facades\User;
 use Statamic\Facades\UserGroup;
 use Statamic\Stache\Stores\Store;
+use UAMSWeb\Aether\FrontendUsers\Registration\MemberRoleGuard;
 use UAMSWeb\Aether\FrontendUsers\Registration\ReportUnsafeMemberDefaults;
 use UAMSWeb\Aether\FrontendUsers\Registration\StripUnsafeMemberRoles;
 use UAMSWeb\Aether\FrontendUsers\ServiceProvider;
@@ -305,4 +306,25 @@ it('runs the report when the add-on boots', function (): void {
     new ServiceProvider(app())->bootAddon();
 
     expect(array_column($this->log->records, 'context'))->toBe([['role' => 'admin', 'permissions' => ['super']]]);
+});
+
+it('lists each forbidden permission once, ignoring setting entries that are not names', function (): void {
+    config()->set('aether-frontend-users.forbidden_member_permissions', ['access cp', 'edit roles', 42, null, 'edit roles']);
+
+    expect(app(MemberRoleGuard::class)->forbiddenPermissions())->toBe(['super', 'access cp', 'edit roles']);
+});
+
+it('withholds a role whose handle looks like a number, reporting the handle as a string', function (): void {
+    makeRole('7', ['access cp']);
+    makeGroup('numbered', ['7']);
+
+    registerMember(['member'], ['numbered']);
+
+    expect($this->log->records[0]['context'])->toBe(['group' => 'numbered', 'roles' => ['7']]);
+});
+
+it('ignores a registration event that carries no Statamic user', function (): void {
+    UserRegistering::dispatch(new stdClass);
+
+    expect($this->log->records)->toBe([]);
 });

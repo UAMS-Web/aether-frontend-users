@@ -70,7 +70,7 @@ final readonly class StripUnsafeMemberRoles
         }
 
         // Clear the super flag, which registration never sets on its own
-        if ((bool) $user->get('super')) {
+        if ($user->get('super')) {
             $user->remove('super');
             $this->log->warning('Front-end registration did not make the user a super user.');
         }
