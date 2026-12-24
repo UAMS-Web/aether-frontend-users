@@ -41,4 +41,21 @@ return [
         'forgot_password' => '/forgot-password',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Views
+    |--------------------------------------------------------------------------
+    |
+    | `reset_password` names the site view the emailed password-reset link
+    | renders, so the page carries the site's layout. The view receives
+    | `token` and `login_url`, and includes the form with
+    | {{ partial:aether-frontend-users::reset_password_form }}. When no view
+    | by that name exists, the add-on's own minimal page is shown instead.
+    |
+    */
+
+    'views' => [
+        'reset_password' => 'account.reset_password',
+    ],
+
 ];

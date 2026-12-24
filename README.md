@@ -2,7 +2,7 @@
 
 A Statamic add-on for member accounts on a public site: sign-in, sign-out and password reset, member roles that stay out of the Control Panel, and content that requires an account.
 
-The add-on is at its starting point: it holds a service provider, its configuration file and the account page addresses, and the features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
+So far it serves the page the emailed password-reset link opens and holds the account page addresses; the other features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
 
 ## What it owns
 
@@ -29,6 +29,8 @@ php artisan vendor:publish --tag=aether-frontend-users-config
 ```
 
 The `urls` settings hold the address of each account page: `login`, `register`, `profile` and `forgot_password`, defaulting to `/login`, `/register`, `/profile` and `/forgot-password`. Each must be a path on the site that starts with a single `/`; an empty, absolute (`https://...`) or protocol-relative (`//...`) value is refused with an error that names the setting.
+
+The emailed password-reset link (`/!/auth/password/reset/{token}`) opens a public page from the add-on instead of Statamic's Control Panel screen. The page renders the site view named by `views.reset_password` (default `account.reset_password`), which includes the form with `{{ partial:aether-frontend-users::reset_password_form }}`; a site without that view gets the add-on's own minimal page.
 
 ## License
 
