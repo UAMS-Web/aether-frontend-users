@@ -29,7 +29,7 @@ function accountUrls(?array $urls): AccountUrls
 /**
  * Read one address through the method named for its setting.
  *
- * @param  string  $key  A key of `AccountUrls::DEFAULTS`.
+ * @param  string  $key  A setting under `urls`: login, register, profile or forgot_password.
  */
 function readAccountUrl(AccountUrls $urls, string $key): string
 {
@@ -73,7 +73,7 @@ it('returns the configured address for each setting', function (string $key): vo
         'profile' => '/members/me',
         'forgot_password' => '/members/reset?from=email',
     ][$key]);
-})->with(array_keys(AccountUrls::DEFAULTS));
+})->with(['login', 'register', 'profile', 'forgot_password']);
 
 it('accepts the site root', function (): void {
     expect(accountUrls(['login' => '/'])->login())->toBe('/');
@@ -88,7 +88,7 @@ it('refuses a value that is not a site-relative path', function (string $key, mi
         InvalidAccountUrl::class,
         sprintf('The setting aether-frontend-users.urls.%s is %s, which is not a site-relative path.', $key, $shown),
     );
-})->with(array_keys(AccountUrls::DEFAULTS))->with([
+})->with(['login', 'register', 'profile', 'forgot_password'])->with([
     'empty' => ['', '""'],
     'absolute' => ['https://example.com/login', '"https://example.com/login"'],
     'protocol-relative' => ['//example.com/login', '"//example.com/login"'],
