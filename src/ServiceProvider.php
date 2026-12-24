@@ -14,15 +14,16 @@ use Statamic\Providers\AddonServiceProvider;
 use UAMSWeb\Aether\FrontendUsers\Http\Controllers\ShowResetPasswordForm;
 use UAMSWeb\Aether\FrontendUsers\Registration\ReportUnsafeMemberDefaults;
 use UAMSWeb\Aether\FrontendUsers\Registration\StripUnsafeMemberRoles;
-use UAMSWeb\Aether\FrontendUsers\View\AccountMenuComposer;
+use UAMSWeb\Aether\FrontendUsers\View\AccountAddressesComposer;
 
 /**
  * Service provider for the add-on.
  *
  * The host application discovers it through `extra.laravel.providers` in
  * `composer.json`. It replaces the handler of the emailed password-reset link
- * with the add-on's public page, gives the header account menu partial its
- * addresses, and keeps Control Panel access out of front-end registration. Statamic loads the add-on's views from `resources/views` under the
+ * with the add-on's public page, serves the four account page templates, gives
+ * them and the header account menu the account addresses, and keeps Control
+ * Panel access out of front-end registration. Statamic loads the add-on's views from `resources/views` under the
  * `aether-frontend-users` namespace.
  */
 class ServiceProvider extends AddonServiceProvider
@@ -53,8 +54,11 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
-        // Give the header account menu the configured sign-in and profile addresses
-        View::composer(AccountMenuComposer::VIEW, AccountMenuComposer::class);
+        // Serve the account page templates after the host's views, so a host copy wins
+        View::addLocation(self::templatesPath());
+
+        // Give the account menu and templates the configured account page addresses
+        View::composer(AccountAddressesComposer::VIEWS, AccountAddressesComposer::class);
 
         // Keep Control Panel access out of front-end registration
         Event::listen(UserRegistering::class, StripUnsafeMemberRoles::class);
@@ -65,6 +69,20 @@ class ServiceProvider extends AddonServiceProvider
             $this->registerResetPasswordRoute();
             $this->app->call(ReportUnsafeMemberDefaults::class);
         });
+    }
+
+    /**
+     * The directory holding the account page templates, which `pages` entries select
+     * by name (`pages/account_login` and the like).
+     *
+     * They sit outside `resources/views` so that only these four names join the
+     * site's view namespace, not the add-on's own namespaced views.
+     *
+     * @return string The absolute path.
+     */
+    public static function templatesPath(): string
+    {
+        return __DIR__.'/../resources/templates';
     }
 
     /**

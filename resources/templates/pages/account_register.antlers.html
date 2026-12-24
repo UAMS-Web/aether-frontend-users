@@ -1,0 +1,70 @@
+{{#
+	@name Account: Register
+	@desc The public registration page. Selected by a `pages` entry's `template:` override (UAMS-Web/uams-statamic#206). Served by `uams-web/aether-frontend-users`.
+#}}
+
+{{# WHICH FIELDS THIS FORM COLLECTS, and why it is not simply "every field on the user
+	blueprint". UAMS-Web/uams-statamic-archive#2235 established the blueprint against the three real source registration
+	forms; the split between what the RECORD carries and what this FORM asks for is its
+	recommendation rather than a fresh opinion:
+
+	The form collects name, email and password. It asks for no separate handle: members sign up
+	with the email address alone (UAMS-Web/uams-statamic#1695).
+
+	`member:register_form` emits the <form>, action, method and CSRF itself, so only the
+	fields belong here. #}}
+
+{{ partial:layout/article }}
+	{{
+		partial:layout/entry-content
+		content_width="true"
+	}}
+		<h1>Create an account</h1>
+
+		{{ member:register_form }}
+			{{ if success }}
+				<div class="alert alert-success" role="alert">
+					Your account has been created and you are now signed in.
+				</div>
+			{{ else }}
+				{{ if errors }}
+					<div class="alert alert-danger" role="alert">
+						<ul class="mb-0 list-unstyled">
+							{{ errors }}
+								<li>{{ value | entities }}</li>
+							{{ /errors }}
+						</ul>
+					</div>
+				{{ /if }}
+
+				<div class="mb-3">
+					<label class="form-label" for="register-name">Name</label>
+					<input class="form-control" id="register-name" type="text" name="name"
+						value="{{ old:name | entities }}" autocomplete="name" required>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label" for="register-email">Email</label>
+					<input class="form-control" id="register-email" type="email" name="email"
+						value="{{ old:email | entities }}" autocomplete="email" required
+						aria-describedby="register-email-help">
+					<div class="form-text" id="register-email-help">You will sign in with this address.</div>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label" for="register-password">Password</label>
+					<input class="form-control" id="register-password" type="password" name="password"
+						autocomplete="new-password" required>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label" for="register-password-confirmation">Confirm password</label>
+					<input class="form-control" id="register-password-confirmation" type="password"
+						name="password_confirmation" autocomplete="new-password" required>
+				</div>
+
+				<button type="submit" class="btn btn-primary">Create account</button>
+			{{ /if }}
+		{{ /member:register_form }}
+	{{ /partial:layout/entry-content }}
+{{ /partial:layout/article }}

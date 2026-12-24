@@ -33,6 +33,17 @@ A site view includes the form with:
 
 The form posts to Statamic's reset handler. A wrong or expired token, or a password that fails Statamic's rules, returns to the page with the error shown; a successful reset returns to the page with a link to `login_url`.
 
+## Account page templates
+
+| Template | Page | Forms |
+| --- | --- | --- |
+| `pages/account_register` | Registration | `member:register_form` (name, email, password) |
+| `pages/account_login` | Log in | `member:login_form` (email, password) |
+| `pages/account_profile` | The member's account | `member:profile_form` and `member:password_form`, or a Log in link to `urls.login` when signed out |
+| `pages/account_forgot_password` | Request a reset email | `member:forgot_password_form` |
+
+A `pages` entry selects one with its `template:` field. Each renders inside the site's `layout/article` and `layout/entry-content` partials, which the site supplies. The add-on serves the templates from a view location added after the site's own, so a site copy at the same name in `resources/views/pages/` wins. Every field is labelled, and error messages from a failed submission are escaped.
+
 ## Header account menu
 
 Include the menu in the site header with:
