@@ -48,6 +48,16 @@ Include the menu in the site header with:
 
 The menu reads sign-in state and the member from Statamic's data for the request (`logged_in`, `current_user`), so it needs no route or middleware. It takes the name from `current_user`, never from a page's own `name` field, and escapes it. The wrapper carries the `site-header__account` class and the name link `site-header__account-name`; the menu emits no script or inline style, and the site's own stylesheet styles it.
 
+## Registration roles
+
+| Key | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `forbidden_member_permissions` | a list of permission names | the permissions that edit users, roles and configuration | A role granting any of these is never given to someone who registers on the public site. |
+
+`super` and `access cp` are always forbidden, whatever the list says. To forbid more, add to the list rather than replacing it, since a replacement drops the defaults.
+
+When front-end registration would assign a forbidden role, either directly through `statamic.users.new_user_roles` or through a group in `statamic.users.new_user_groups`, the add-on leaves that role or group off the new account, lets registration complete, and logs a warning with the role or group handle and the permissions involved. It logs nothing about the person registering. The same warning is logged when the application boots, so a bad setting shows in the log before anyone registers. Users created or edited in the Control Panel are not affected.
+
 ## Example
 
 ```php
