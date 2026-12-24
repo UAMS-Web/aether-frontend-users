@@ -10,7 +10,7 @@ So far it serves the account page templates and the page the emailed password-re
 - The addresses of the account pages, in the `urls` settings, which every other part of the add-on reads instead of repeating them.
 - Member roles kept out of the Control Panel, and content that requires an account.
 
-Single sign-on is not part of this add-on: [`uams-web/aether-sso`](https://github.com/UAMS-Web/aether-sso) owns it.
+Single sign-on is not part of this add-on: [`uams-web/aether-sso`](https://github.com/UAMS-Web/aether-sso) owns it. Entry visibility (Editors Only, password-protected and restricted entries) belongs to [`uams-web/aether-publishing`](https://github.com/UAMS-Web/aether-publishing).
 
 ## Requirements
 
@@ -37,6 +37,10 @@ The register, log in, profile and forgot-password page templates are served as `
 The header account menu, `{{ partial:aether-frontend-users::account_menu }}`, shows a Log in link to `urls.login` when the visitor is signed out, and the member's name (linked to `urls.profile`) with a Log out link when signed in. It keeps the `site-header__account` and `site-header__account-name` classes, so the site's header styles apply unchanged.
 
 Someone who registers on the public site is never given a role, or a group carrying a role, that is a super role, grants `access cp`, or grants a permission in `forbidden_member_permissions` (by default, the permissions that edit users, roles and configuration). Such a role or group is left off the new account, registration completes, and a warning names the role's handle and nothing about the person. The same warning is logged at boot when `statamic.users.new_user_roles` or `new_user_groups` names one. Users created in the Control Panel are not affected.
+
+## Setting up a site
+
+The wiki's [Set up member accounts](https://github.com/UAMS-Web/aether-frontend-users/wiki/Set-up-member-accounts) guide walks a site through the account pages, the reset link, the header menu, member roles, content that requires an account, and the security points a site owns.
 
 ## License
 

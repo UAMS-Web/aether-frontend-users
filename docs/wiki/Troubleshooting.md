@@ -1,4 +1,4 @@
-One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
+One entry per symptom, as you meet it: the message or behavior, its cause, and the fix. Setting up a site (a reset link that opens the Control Panel, a page's name in the header, a member who can reach the Control Panel) is covered in [Set up member accounts](Set-up-member-accounts.md#troubleshooting).
 
 - [An account page address is not a site-relative path](#an-account-page-address-is-not-a-site-relative-path)
 - [Fixed](#fixed)
