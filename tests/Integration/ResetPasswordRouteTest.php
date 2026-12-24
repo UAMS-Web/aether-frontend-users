@@ -175,8 +175,10 @@ it('renders the site view named by the views.reset_password setting', function (
 
     $response = $this->get('/!/auth/password/reset/the-token');
 
-    // Expect the site's shell around the add-on's form
-    $response->assertOk()->assertSee('SITE SHELL HEADER');
+    // Expect the site's shell, given the token and sign-in address, around the add-on's form
+    $response->assertOk()
+        ->assertSee('SITE SHELL HEADER')
+        ->assertSee('data-view-token="the-token" data-view-login="/login"', false);
     expect(hiddenInput($response, 'token'))->toBe('the-token');
 });
 
