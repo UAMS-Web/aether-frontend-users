@@ -6,17 +6,20 @@ namespace UAMSWeb\Aether\FrontendUsers;
 
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Statamic\Http\Middleware\AuthGuard;
 use Statamic\Providers\AddonServiceProvider;
 use UAMSWeb\Aether\FrontendUsers\Http\Controllers\ShowResetPasswordForm;
+use UAMSWeb\Aether\FrontendUsers\View\AccountMenuComposer;
 
 /**
  * Service provider for the add-on.
  *
  * The host application discovers it through `extra.laravel.providers` in
  * `composer.json`. It replaces the handler of the emailed password-reset link
- * with the add-on's public page, and Statamic loads the add-on's views from
- * `resources/views` under the `aether-frontend-users` namespace.
+ * with the add-on's public page and gives the header account menu partial its
+ * addresses. Statamic loads the add-on's views from `resources/views` under the
+ * `aether-frontend-users` namespace.
  */
 class ServiceProvider extends AddonServiceProvider
 {
@@ -46,6 +49,9 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
+        // Give the header account menu the configured sign-in and profile addresses
+        View::composer(AccountMenuComposer::VIEW, AccountMenuComposer::class);
+
         // Replace Statamic's reset-link handler once every provider has registered its routes
         $this->app->booted(function (): void {
             $this->registerResetPasswordRoute();

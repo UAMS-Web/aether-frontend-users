@@ -1,0 +1,21 @@
+{{#
+	@name Header account menu
+	@desc The signed-in state in the site header: a Log in link, or the member's name and a
+	      Log out link. Include it with {{ partial:aether-frontend-users::account_menu }}.
+	      `logged_in` and `current_user` come from Statamic's page data for the request, so
+	      no route middleware or controller is involved. The name is read from
+	      `current_user`, never a bare `name`, which on an entry's page is the entry's own
+	      field, and it is escaped because members supply it. `aether_account` carries the
+	      `urls.login` and `urls.profile` settings. The class names and the `title` on the
+	      name are the ones the site's header styles target.
+#}}
+{{ if logged_in }}
+	<div class="site-header__account d-flex align-items-center gap-2 ms-auto flex-nowrap">
+		<a class="nav-link site-header__account-name" href="{{ aether_account:profile_url | entities }}" title="{{ current_user:name | entities }}">{{ current_user:name | entities }}</a>
+		<a class="nav-link" href="{{ member:logout_url | entities }}">Log out</a>
+	</div>
+{{ else }}
+	<div class="site-header__account d-flex align-items-center ms-auto">
+		<a class="nav-link" href="{{ aether_account:login_url | entities }}">Log in</a>
+	</div>
+{{ /if }}
