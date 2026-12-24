@@ -85,3 +85,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Waiting for UAMS legal before declaring a license.
 
 **Companion.** `UAMS-Web/aether-frontend-users#21`.
+
+## 2026-12-23: The account page templates move into this add-on (#5)
+
+**Decision.** The four account page templates (`account_register`, `account_login`, `account_profile`, `account_forgot_password`) move from `uams-web/aether-pages` into this add-on, with the layout taken from the host rather than from the page builder. The entries' template handles stay unchanged, because the add-on serves the same view names.
+
+**Why.** Member accounts now have a dedicated add-on, and the templates belong beside the routes, settings and form partials that serve the same flow, so a change to member accounts lands in one add-on. The move waited for the add-on's skeleton and password-reset route, which have shipped.
+
+**Rejected.** Keeping the templates in `aether-pages` (option A): it needs no work, but leaves one feature in two add-ons.
+
+**Companion.** #5, with the move in #27 and the removal in `UAMS-Web/aether-pages#133`, which ships after the move.
