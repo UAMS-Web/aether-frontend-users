@@ -8,7 +8,7 @@ use Illuminate\Contracts\View\View;
 use UAMSWeb\Aether\FrontendUsers\AccountUrls;
 
 /**
- * Gives the add-on's account views the configured account page addresses.
+ * Gives the add-on's account views the configured sign-in and profile addresses.
  *
  * Statamic renders a template or partial through Laravel's view factory, so this
  * composer runs each time one of `VIEWS` renders. It adds only the addresses:
@@ -18,17 +18,14 @@ use UAMSWeb\Aether\FrontendUsers\AccountUrls;
 final readonly class AccountAddressesComposer
 {
     /**
-     * The views this composer is registered for: the header account menu and
-     * the four account page templates.
+     * The views this composer is registered for: the header account menu, and
+     * the profile page template, whose signed-out prompt links to sign-in.
      *
      * @var list<string>
      */
     public const array VIEWS = [
         'aether-frontend-users::account_menu',
-        'pages/account_forgot_password',
-        'pages/account_login',
         'pages/account_profile',
-        'pages/account_register',
     ];
 
     /**
@@ -48,9 +45,7 @@ final readonly class AccountAddressesComposer
         // Read the addresses through AccountUrls, which refuses an unsafe setting
         $view->with('aether_account', [
             'login_url' => $this->urls->login(),
-            'register_url' => $this->urls->register(),
             'profile_url' => $this->urls->profile(),
-            'forgot_password_url' => $this->urls->forgotPassword(),
         ]);
     }
 }

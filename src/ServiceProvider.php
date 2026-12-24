@@ -22,8 +22,8 @@ use UAMSWeb\Aether\FrontendUsers\View\AccountAddressesComposer;
  * The host application discovers it through `extra.laravel.providers` in
  * `composer.json`. It replaces the handler of the emailed password-reset link
  * with the add-on's public page, serves the four account page templates, gives
- * them and the header account menu the account addresses, and keeps Control
- * Panel access out of front-end registration. Statamic loads the add-on's views from `resources/views` under the
+ * the header account menu and the profile template their addresses, and keeps
+ * Control Panel access out of front-end registration. Statamic loads the add-on's views from `resources/views` under the
  * `aether-frontend-users` namespace.
  */
 class ServiceProvider extends AddonServiceProvider
@@ -57,7 +57,7 @@ class ServiceProvider extends AddonServiceProvider
         // Serve the account page templates after the host's views, so a host copy wins
         View::addLocation(self::templatesPath());
 
-        // Give the account menu and templates the configured account page addresses
+        // Give the account menu and profile template the sign-in and profile addresses
         View::composer(AccountAddressesComposer::VIEWS, AccountAddressesComposer::class);
 
         // Keep Control Panel access out of front-end registration
