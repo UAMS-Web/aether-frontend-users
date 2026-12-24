@@ -14,17 +14,31 @@ declare(strict_types=1);
 |
 |     php artisan vendor:publish --tag=aether-frontend-users-config
 |
-| Rename this file to `config/<handle>.php` when the package is renamed. Delete
-| it, and the config test in `tests/Integration/ServiceProviderTest.php`, if the
-| add-on has no settings.
-|
-| Give every setting a comment saying what it does and which values it takes,
-| and a default that is safe to leave unset.
+| Every setting has a default that is safe to leave unset.
 |
 */
 
 return [
 
-    // 'some_key' => 'default',
+    /*
+    |--------------------------------------------------------------------------
+    | Account page addresses
+    |--------------------------------------------------------------------------
+    |
+    | The public addresses of the account pages, read through
+    | `UAMSWeb\Aether\FrontendUsers\AccountUrls` wherever the add-on links to
+    | or redirects to one. Each value must be a site-relative path that starts
+    | with a single "/"; an empty, absolute ("https://...") or
+    | protocol-relative ("//...") value is refused with an error. A key left
+    | out or set to null takes the default shown.
+    |
+    */
+
+    'urls' => [
+        'login' => '/login',
+        'register' => '/register',
+        'profile' => '/profile',
+        'forgot_password' => '/forgot-password',
+    ],
 
 ];
