@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\FrontendUsers;
 
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
+use Statamic\Events\UserRegistering;
 use Statamic\Http\Middleware\AuthGuard;
 use Statamic\Providers\AddonServiceProvider;
 use UAMSWeb\Aether\FrontendUsers\Http\Controllers\ShowResetPasswordForm;
+use UAMSWeb\Aether\FrontendUsers\Registration\ReportUnsafeMemberDefaults;
+use UAMSWeb\Aether\FrontendUsers\Registration\StripUnsafeMemberRoles;
 use UAMSWeb\Aether\FrontendUsers\View\AccountMenuComposer;
 
 /**
@@ -17,8 +21,8 @@ use UAMSWeb\Aether\FrontendUsers\View\AccountMenuComposer;
  *
  * The host application discovers it through `extra.laravel.providers` in
  * `composer.json`. It replaces the handler of the emailed password-reset link
- * with the add-on's public page and gives the header account menu partial its
- * addresses. Statamic loads the add-on's views from `resources/views` under the
+ * with the add-on's public page, gives the header account menu partial its
+ * addresses, and keeps Control Panel access out of front-end registration. Statamic loads the add-on's views from `resources/views` under the
  * `aether-frontend-users` namespace.
  */
 class ServiceProvider extends AddonServiceProvider
@@ -52,9 +56,14 @@ class ServiceProvider extends AddonServiceProvider
         // Give the header account menu the configured sign-in and profile addresses
         View::composer(AccountMenuComposer::VIEW, AccountMenuComposer::class);
 
-        // Replace Statamic's reset-link handler once every provider has registered its routes
+        // Keep Control Panel access out of front-end registration
+        Event::listen(UserRegistering::class, StripUnsafeMemberRoles::class);
+
+        // Replace Statamic's reset-link handler once every provider has registered its routes,
+        // and report a registration default that would grant Control Panel access
         $this->app->booted(function (): void {
             $this->registerResetPasswordRoute();
+            $this->app->call(ReportUnsafeMemberDefaults::class);
         });
     }
 

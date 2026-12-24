@@ -58,4 +58,41 @@ return [
         'reset_password' => 'account.reset_password',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Forbidden member permissions
+    |--------------------------------------------------------------------------
+    |
+    | Someone who registers on the public site is never given a role, or a
+    | group carrying a role, that grants one of these permissions. `super` and
+    | `access cp` are always forbidden and need not be listed. The defaults are
+    | the permissions that edit users, roles and configuration; add to the list
+    | rather than replacing it. A removal is logged with the role's handle only.
+    |
+    */
+
+    // cspell:ignore navs -- Statamic's own permission name, `configure navs`
+    'forbidden_member_permissions' => [
+        'view users',
+        'edit users',
+        'create users',
+        'delete users',
+        'change passwords',
+        'assign roles',
+        'assign user groups',
+        'edit roles',
+        'edit user groups',
+        'impersonate users',
+        'configure sites',
+        'configure fields',
+        'configure form fields',
+        'configure collections',
+        'configure navs',
+        'configure globals',
+        'configure taxonomies',
+        'configure asset containers',
+        'configure forms',
+        'configure addons',
+    ],
+
 ];

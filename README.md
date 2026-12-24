@@ -2,7 +2,7 @@
 
 A Statamic add-on for member accounts on a public site: sign-in, sign-out and password reset, member roles that stay out of the Control Panel, and content that requires an account.
 
-So far it serves the page the emailed password-reset link opens, supplies the header account menu, and holds the account page addresses; the other features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
+So far it serves the page the emailed password-reset link opens, supplies the header account menu, keeps Control Panel access out of front-end registration, and holds the account page addresses; the other features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
 
 ## What it owns
 
@@ -33,6 +33,8 @@ The `urls` settings hold the address of each account page: `login`, `register`, 
 The emailed password-reset link (`/!/auth/password/reset/{token}`) opens a public page from the add-on instead of Statamic's Control Panel screen. The page renders the site view named by `views.reset_password` (default `account.reset_password`), which includes the form with `{{ partial:aether-frontend-users::reset_password_form }}`; a site without that view gets the add-on's own minimal page.
 
 The header account menu, `{{ partial:aether-frontend-users::account_menu }}`, shows a Log in link to `urls.login` when the visitor is signed out, and the member's name (linked to `urls.profile`) with a Log out link when signed in. It keeps the `site-header__account` and `site-header__account-name` classes, so the site's header styles apply unchanged.
+
+Someone who registers on the public site is never given a role, or a group carrying a role, that is a super role, grants `access cp`, or grants a permission in `forbidden_member_permissions` (by default, the permissions that edit users, roles and configuration). Such a role or group is left off the new account, registration completes, and a warning names the role's handle and nothing about the person. The same warning is logged at boot when `statamic.users.new_user_roles` or `new_user_groups` names one. Users created in the Control Panel are not affected.
 
 ## License
 
