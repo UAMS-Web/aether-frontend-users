@@ -21,6 +21,14 @@
             <directory suffix="Test.php">./tests/Integration</directory>
         </testsuite>
     </testsuites>
+    <!--
+        Hash test passwords with the fewest bcrypt rounds, as a Laravel application's
+        own phpunit.xml does: the account tests save and check many passwords, and at
+        the default cost the hashing dominates their time.
+    -->
+    <php>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+    </php>
     <!-- The add-on's own code: what coverage and mutation testing measure. -->
     <source>
         <include>
