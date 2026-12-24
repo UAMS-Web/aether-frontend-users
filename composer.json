@@ -1,6 +1,7 @@
 {
     "name": "uams-web/aether-frontend-users",
     "description": "A Statamic add-on for public-site member accounts: sign-in, password reset, member roles and gated content.",
+    "license": "MIT",
     "keywords": [
         "statamic",
         "statamic-addon",
