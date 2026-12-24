@@ -33,6 +33,21 @@ A site view includes the form with:
 
 The form posts to Statamic's reset handler. A wrong or expired token, or a password that fails Statamic's rules, returns to the page with the error shown; a successful reset returns to the page with a link to `login_url`.
 
+## Header account menu
+
+Include the menu in the site header with:
+
+```antlers
+{{ partial:aether-frontend-users::account_menu }}
+```
+
+| Visitor | Renders |
+| --- | --- |
+| Signed out | One `Log in` link to `urls.login`. |
+| Signed in | The member's name, linked to `urls.profile` with the full name in its `title`, and a `Log out` link to Statamic's sign-out address. |
+
+The menu reads sign-in state and the member from Statamic's data for the request (`logged_in`, `current_user`), so it needs no route or middleware. It takes the name from `current_user`, never from a page's own `name` field, and escapes it. The wrapper carries the `site-header__account` class and the name link `site-header__account-name`; the menu emits no script or inline style, and the site's own stylesheet styles it.
+
 ## Example
 
 ```php
