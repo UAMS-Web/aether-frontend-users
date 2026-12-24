@@ -2,7 +2,15 @@
 
 A Statamic add-on for member accounts on a public site: sign-in, sign-out and password reset, member roles that stay out of the Control Panel, and content that requires an account.
 
-The add-on is at its starting point: it holds a service provider and its configuration file, and the features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
+The add-on is at its starting point: it holds a service provider, its configuration file and the account page addresses, and the features are tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues).
+
+## What it owns
+
+- Front-end member accounts: registration, sign-in, sign-out, password reset and the profile.
+- The addresses of the account pages, in the `urls` settings, which every other part of the add-on reads instead of repeating them.
+- Member roles kept out of the Control Panel, and content that requires an account.
+
+Single sign-on is not part of this add-on: [`uams-web/aether-sso`](https://github.com/UAMS-Web/aether-sso) owns it. The account page templates are served today by `uams-web/aether-pages`.
 
 ## Requirements
 
@@ -19,6 +27,8 @@ Statamic discovers the service provider through `extra.laravel.providers` in `co
 ```bash
 php artisan vendor:publish --tag=aether-frontend-users-config
 ```
+
+The `urls` settings hold the address of each account page: `login`, `register`, `profile` and `forgot_password`, defaulting to `/login`, `/register`, `/profile` and `/forgot-password`. Each must be a path on the site that starts with a single `/`; an empty, absolute (`https://...`) or protocol-relative (`//...`) value is refused with an error that names the setting.
 
 ## License
 
