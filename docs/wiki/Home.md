@@ -1,17 +1,17 @@
-Replace this paragraph with what the add-on does and who it is for.
+Aether Frontend Users is a Statamic add-on for member accounts on a public site: sign-in, sign-out and password reset, member roles that stay out of the Control Panel, and content that requires an account. It is for the developers who run a UAMS Statamic site and the editors who manage its members.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-frontend-users#readme) keeps an overview, the requirements and installation.
+At v0.1.0 the add-on holds its service provider and its settings: the public address of each account page, which every later feature reads from one place. Sign-in, registration, password reset and member roles arrive in later releases, tracked in [the repository's issues](https://github.com/UAMS-Web/aether-frontend-users/issues). Single sign-on is not part of this add-on; `uams-web/aether-sso` owns it.
 
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the documentation: a walkthrough, a task guide, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-frontend-users#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-frontend-users#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Walkthrough](Walkthrough.md): install the add-on, publish its settings and change an account page address.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Task guide](Task-guide.md): move the account pages to new addresses.
 
 ## Troubleshooting
 
@@ -19,7 +19,7 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Reference](Reference.md): every setting in `config/aether-frontend-users.php`.
 
 ## Project
 

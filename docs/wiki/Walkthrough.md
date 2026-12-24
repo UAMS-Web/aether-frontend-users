@@ -1,17 +1,37 @@
-By the end of this page you will have <what the reader will have>. Replace this sentence with it, then the steps below.
+By the end of this page you will have the add-on's settings in your site's `config/` directory and the sign-in page address changed and read back.
 
-It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-frontend-users#installation)) in <the setup the reader needs>.
+It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-frontend-users#installation)) in a Statamic 6.43.2 or later site on PHP 8.4 or later, with a shell at the site's root.
 
-## 1. <An action>
+## 1. Publish the settings
 
-<What to do, and what the reader sees afterward.>
+```bash
+php artisan vendor:publish --tag=aether-frontend-users-config
+```
 
-## 2. <The next action>
+The site now has `config/aether-frontend-users.php`, holding the `urls` group with the four default addresses: `/login`, `/register`, `/profile` and `/forgot-password`.
 
-<What to do, and what the reader sees afterward.>
+## 2. Change an address
 
-**Note:** mark a caution as a bold *Note* or *Warning* paragraph.
+In `config/aether-frontend-users.php`, set the sign-in page to the address your site uses:
+
+```php
+'urls' => [
+    'login' => '/members/sign-in',
+    // ...
+],
+```
+
+## 3. Read it back
+
+```bash
+php artisan tinker --execute="echo app(UAMSWeb\Aether\FrontendUsers\AccountUrls::class)->login();"
+```
+
+It prints `/members/sign-in`. The other three keys print their defaults until you change them.
+
+**Note:** an address must be a path on the site that starts with a single `/`. An empty, absolute or protocol-relative value is refused with an error; see [Troubleshooting](Troubleshooting.md).
 
 ## Go further
 
-- [Task guide](Task-guide.md): <what it adds>.
+- [Task guide](Task-guide.md): move every account page at once.
+- [Reference](Reference.md): each setting, its default and the values it accepts.
