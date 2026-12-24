@@ -32,7 +32,7 @@ The `urls` settings hold the address of each account page: `login`, `register`, 
 
 ## License
 
-No license has been chosen yet; it waits on the general decision from UAMS legal in [`UAMS-Web/uams-statamic#261`](https://github.com/UAMS-Web/uams-statamic/issues/261).
+MIT. See [`LICENSE`](LICENSE).
 
 ## Development
 
