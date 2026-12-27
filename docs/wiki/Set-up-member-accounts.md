@@ -78,7 +78,7 @@ A signed-out visitor sees a Log in link to `urls.login`. A signed-in member sees
 
 ## 6. Member roles, and the Control Panel guard
 
-Give new members a role that grants only what the public site needs. Create it in the Control Panel under Users > Roles, then name it in `config/statamic/users.php`:
+Give new members a role that grants only what the public site needs. Create it in the Control Panel under **Users > Permissions**, where Statamic lists the roles, then name it in `config/statamic/users.php`:
 
 ```php
 'new_user_roles' => ['member'],
@@ -92,7 +92,7 @@ Give new members a role that grants only what the public site needs. Create it i
 - grants `access cp`;
 - grants a permission in `forbidden_member_permissions`.
 
-Such a role or group is left off the new account and registration still completes. A warning names the role or group handle and nothing about the person. The same warning appears at boot when a registration setting names an unsafe role, so a mistake shows in the log before anyone registers. Accounts created in the Control Panel are not affected.
+Such a role or group is left off the new account and registration still completes. A warning in the log names the role or group handle and nothing about the person. A second warning is logged each time the application boots while a registration setting names an unsafe role or group, so a mistake shows before anyone registers. The [Reference](Reference.md#registration-roles) quotes both. Accounts created in the Control Panel are not affected.
 
 ## 7. Content that requires an account
 
@@ -120,7 +120,7 @@ A signed-out visitor who opens that entry is redirected to the sign-in page, and
 - **Passwords are hashed.** Statamic stores a bcrypt hash (`password_hash`) and never the password. Registration and profile forms are not Statamic form submissions, so a password never lands in a submission or an email. The add-on's log entries name role and group handles only, never the person.
 - **The user store is the site's decision.** Where member accounts are stored, and how they are backed up and retained, are decided by the site, not by this add-on.
 - **No secrets in settings or tickets.** `config/aether-frontend-users.php` holds addresses, a view name and permission names, never a credential. Keep credentials out of issues and pull requests, and do not paste a member's record into one.
-- **Failed sign-ins are rate limited.** Statamic's `statamic.auth` limiter answers repeated failures with HTTP 429, even for the right password, until the limit resets.
+- **Account forms are rate limited.** Statamic's `statamic.auth` limiter allows 4 submissions a minute from one IP address and answers the next with HTTP 429, even for the right password, until the minute passes. It counts every submission, successful or not, and one count covers all the account forms: sign-in, registration, profile, password change, reset request and reset. People who share one public address, such as a campus network, share the count.
 
 ## Troubleshooting
 

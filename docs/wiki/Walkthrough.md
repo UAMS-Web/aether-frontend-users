@@ -8,7 +8,7 @@ It assumes the add-on is installed (see [Installation (README)](https://github.c
 php artisan vendor:publish --tag=aether-frontend-users-config
 ```
 
-The site now has `config/aether-frontend-users.php`, holding the `urls` group with the four default addresses: `/login`, `/register`, `/profile` and `/forgot-password`.
+The site now has `config/aether-frontend-users.php`, holding three settings: the `urls` group with the four default addresses (`/login`, `/register`, `/profile` and `/forgot-password`), the `views` group, and `forbidden_member_permissions`. This page changes the first.
 
 ## 2. Change an address
 
