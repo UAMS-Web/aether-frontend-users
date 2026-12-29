@@ -23,7 +23,7 @@ A site-relative path starts with a single `/` and holds no whitespace or `\`. A 
 | --- | --- | --- | --- |
 | `views.reset_password` | a view name | `account.reset_password` | The site view the emailed password-reset link renders. |
 
-The add-on answers the emailed reset link, `/!/auth/password/reset/{token}` (route name `statamic.password.reset`), in place of Statamic's Control Panel screen, keeping Statamic's rate limit of 15 requests a minute. It renders the view named by `views.reset_password`, passing `token` and `login_url` (the `urls.login` address). When no view by that name exists, it renders the add-on's own minimal page instead.
+The add-on answers the emailed reset link, `/!/auth/password/reset/{token}` (route name `statamic.password.reset`), in place of Statamic's Control Panel screen, keeping Statamic's rate limit of 15 requests a minute. It renders the view named by `views.reset_password`, passing `token` and `login_url` (the `urls.login` address). When no view by that name exists, it renders the add-on's own minimal page instead. So does a published `views` group with no `reset_password` key, or with that key set to `null`: the published group replaces the default one whole, so to use a site view keep the key in it.
 
 A site view includes the form with:
 
@@ -63,11 +63,26 @@ The menu reads sign-in state and the member from Statamic's data for the request
 
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `forbidden_member_permissions` | a list of permission names | the permissions that edit users, roles and configuration | A role granting any of these is never given to someone who registers on the public site. |
+| `forbidden_member_permissions` | a list of permission names | the 20 permissions listed below | A role granting any of these is never given to someone who registers on the public site. |
 
 `super` and `access cp` are always forbidden, whatever the list says. To forbid more, add to the list rather than replacing it, since a replacement drops the defaults.
 
-When front-end registration would assign a forbidden role, either directly through `statamic.users.new_user_roles` or through a group in `statamic.users.new_user_groups`, the add-on leaves that role or group off the new account, lets registration complete, and logs a warning with the role or group handle and the permissions involved. It logs nothing about the person registering. The same warning is logged when the application boots, so a bad setting shows in the log before anyone registers. Users created or edited in the Control Panel are not affected.
+<!-- cspell:ignore navs -- Statamic's own permission name, `configure navs` -->
+
+The default list:
+
+- **Users:** `view users`, `edit users`, `create users`, `delete users`, `change passwords`, `impersonate users`
+- **Roles and groups:** `assign roles`, `assign user groups`, `edit roles`, `edit user groups`
+- **Configuration:** `configure sites`, `configure fields`, `configure form fields`, `configure collections`, `configure navs`, `configure globals`, `configure taxonomies`, `configure asset containers`, `configure forms`, `configure addons`
+
+When front-end registration would assign a forbidden role, either directly through `statamic.users.new_user_roles` or through a group in `statamic.users.new_user_groups`, the add-on leaves that role or group off the new account, lets registration complete, and logs a warning. For a role, the warning names its handle and the forbidden permissions it grants; for a group, the group's handle and the handles of its unsafe roles. It logs nothing about the person registering.
+
+| When | The log holds |
+| --- | --- |
+| Someone registers | `Front-end registration did not assign a role that grants Control Panel or administrative access.` or `Front-end registration did not add the user to a group whose roles grant Control Panel or administrative access.` |
+| The application boots | `The statamic.users.new_user_roles setting names a role that grants Control Panel or administrative access; front-end registration will not assign it.` or `The statamic.users.new_user_groups setting names a group whose roles grant Control Panel or administrative access; front-end registration will not add members to it.` |
+
+The boot warning shows a bad setting before anyone registers. It is logged each time the application boots, which on most servers is every request that reaches PHP, until the setting is corrected. Users created or edited in the Control Panel are not affected.
 
 ## Example
 
